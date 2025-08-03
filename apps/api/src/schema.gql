@@ -1,0 +1,228 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Academic {
+  boardUniversity: String
+  createdAt: DateTime!
+  fieldOfStudy: String
+  gpa: Float
+  id: ID!
+  level: EducationLevel!
+  standardizedScores: String
+  student: Student!
+  yearOfPassing: Float
+}
+
+input AddAcademicInput {
+  boardUniversity: String
+  fieldOfStudy: String
+  gpa: Float
+  level: EducationLevel!
+  standardizedScores: String
+  yearOfPassing: Float
+}
+
+input AddExtracurricularInput {
+  awards: String
+  category: String
+  description: String
+}
+
+type Application {
+  createdAt: DateTime!
+  documents: String
+  essay: String
+  id: ID!
+  scholarship: Scholarship!
+  status: ApplicationStatus!
+  student: Student!
+  submittedAt: DateTime
+  updatedAt: DateTime!
+}
+
+type ApplicationStats {
+  accepted: Int!
+  rejected: Int!
+  submitted: Int!
+  total: Int!
+}
+
+enum ApplicationStatus {
+  ACCEPTED
+  DRAFT
+  REJECTED
+  SUBMITTED
+  UNDER_REVIEW
+}
+
+type AuthPayload {
+  student: Student!
+  token: String!
+}
+
+input CreateApplicationInput {
+  documents: String
+  essay: String
+  scholarshipId: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+enum EducationLevel {
+  PG
+  PHD
+  TENTH
+  TWELFTH
+  UG
+}
+
+type Extracurricular {
+  awards: String
+  category: String
+  createdAt: DateTime!
+  description: String
+  id: ID!
+  student: Student!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  addAcademic(input: AddAcademicInput!): Academic!
+  addExtracurricular(input: AddExtracurricularInput!): Extracurricular!
+  createApplication(input: CreateApplicationInput!): Application!
+  login(input: LoginInput!): AuthPayload!
+  markAllNotificationsAsRead: Boolean!
+  markNotificationAsRead(id: String!): Notification!
+  register(input: RegisterInput!): AuthPayload!
+  submitApplication(id: String!): Application!
+  updateApplication(id: String!, input: UpdateApplicationInput!): Application!
+  updateProfile(input: UpdateProfileInput!): Student!
+}
+
+type Notification {
+  channel: NotificationChannel!
+  createdAt: DateTime!
+  id: ID!
+  message: String
+  readAt: DateTime
+  sentAt: DateTime
+  student: Student!
+  title: String!
+}
+
+enum NotificationChannel {
+  EMAIL
+  PUSH
+  SMS
+  WHATSAPP
+}
+
+type Query {
+  application(id: String!): Application
+  applicationStats: ApplicationStats!
+  me: Student!
+  myApplications: [Application!]!
+  notifications(unreadOnly: Boolean = false): [Notification!]!
+  scholarship(id: String!): Scholarship
+  scholarships(filter: ScholarshipFilterInput, limit: Int = 10, page: Int = 1): ScholarshipConnection!
+  unreadNotificationCount: Int!
+  upcomingDeadlines(days: Int = 7): [Scholarship!]!
+}
+
+input RegisterInput {
+  email: String!
+  fullName: String
+  password: String!
+}
+
+type Scholarship {
+  amount: Float
+  applicationEnd: DateTime
+  applicationStart: DateTime
+  applications: [Application!]!
+  createdAt: DateTime!
+  currency: String!
+  description: String
+  eligibility: String
+  id: ID!
+  isActive: Boolean!
+  providerName: String
+  region: String
+  source: ScholarshipSource!
+  title: String!
+  updatedAt: DateTime!
+  url: String
+}
+
+type ScholarshipConnection {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  limit: Int!
+  page: Int!
+  scholarships: [Scholarship!]!
+  total: Int!
+}
+
+input ScholarshipFilterInput {
+  activeOnly: Boolean
+  maxAmount: Float
+  minAmount: Float
+  region: String
+  search: String
+  source: String
+}
+
+enum ScholarshipSource {
+  CORP
+  INTL
+  NSP
+  OTHER
+  STATE
+}
+
+type Student {
+  academics: [Academic!]!
+  applications: [Application!]!
+  city: String
+  country: String!
+  createdAt: DateTime!
+  dateOfBirth: DateTime
+  email: String!
+  emailVerified: Boolean!
+  extracurriculars: [Extracurricular!]!
+  familyIncome: Float
+  fullName: String
+  gender: String
+  id: ID!
+  phone: String
+  phoneNumber: String
+  phoneVerified: Boolean!
+  profileCompleted: Boolean!
+  pushToken: String
+  state: String
+  updatedAt: DateTime!
+}
+
+input UpdateApplicationInput {
+  documents: String
+  essay: String
+}
+
+input UpdateProfileInput {
+  city: String
+  country: String
+  dateOfBirth: String
+  familyIncome: Float
+  fullName: String
+  gender: String
+  phone: String
+  state: String
+}

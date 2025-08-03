@@ -1,0 +1,33 @@
+# Production Dockerfile for Web App
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dumb-init for proper signal handling
+RUN apk add --no-cache dumb-init
+
+# Copy package files
+COPY package*.json ./
+COPY next.config.js ./
+COPY tailwind.config.js ./
+COPY tsconfig.json ./
+COPY postcss.config.js ./
+
+# Install dependencies with verbose logging
+RUN npm install --verbose && \
+    npm cache clean --force && \
+    ls -la node_modules || echo "node_modules not found"
+
+# Copy source code
+COPY src/ ./src/
+COPY public/ ./public/
+
+# Verify everything is in place
+RUN ls -la && npm run --silent
+
+# Expose port
+EXPOSE 3000
+
+# Start the application
+ENTRYPOINT ["dumb-init", "--"]
+CMD ["sh", "-c", "npm run dev"]

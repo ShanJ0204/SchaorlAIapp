@@ -1,0 +1,22 @@
+{
+  "name": "@scholarmatch/database",
+  "version": "1.0.0",
+  "description": "Database schemas and migrations",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "migrate": "node dist/migrate.js",
+    "seed": "node dist/seed.js",
+    "dev": "ts-node src/migrate.ts"
+  },
+  "dependencies": {
+    "pg": "^8.11.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.10.0",
+    "@types/uuid": "^9.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.1.6"
+  }
+}
